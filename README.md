@@ -181,4 +181,4 @@ To transition from the offline simulator to dynamic, context-aware AI interview 
 
 ## 📝 License
 
-Distributed under the MIT License. Created by Antigravity.
+Distributed under the MIT License. Created by [sravan-spec](https://github.com/sravan-spec).
