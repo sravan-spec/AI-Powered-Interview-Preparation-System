@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraPrep - AI-Powered Mock Interview Preparation System</title>
+  <meta name="description" content="Simulate real-world job interviews with real-time AI questions, live speech-to-text, webcam feed, and deep communication and accuracy analytics.">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="logo-section" id="header-logo" style="cursor: pointer;">
+        <h1><i class="fa-solid fa-brain-circuit text-primary" style="color: var(--primary);"></i> AuraPrep</h1>
+        <p>AI-Powered Interview Coach & Performance Analytics</p>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-icon" id="btn-open-settings" title="Settings">
+          <i class="fa-solid fa-cog"></i>
+        </button>
+        <button class="btn-icon" id="btn-theme-toggle" title="Toggle Theme" style="display: none;">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- 1. SETUP / DASHBOARD SECTION -->
+    <section id="section-setup" class="app-section active">
+      <div class="setup-grid">
+        <!-- Configuration Card -->
+        <div class="glass-card setup-form">
+          <h2><i class="fa-solid fa-sliders text-accent" style="color: var(--accent);"></i> Configure Your Session</h2>
+          
+          <!-- Job Role Selection -->
+          <div class="form-group">
+            <label>Target Job Role</label>
+            <div class="options-row">
+              <label class="option-card">
+                <input type="radio" name="job-role" value="software_engineer" checked>
+                <div class="card-content">
+                  <i class="fa-solid fa-code card-icon"></i>
+                  <span>Software Engineer</span>
+                </div>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="job-role" value="data_scientist">
+                <div class="card-content">
+                  <i class="fa-solid fa-chart-line card-icon"></i>
+                  <span>Data Scientist</span>
+                </div>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="job-role" value="product_manager">
+                <div class="card-content">
+                  <i class="fa-solid fa-compass card-icon"></i>
+                  <span>Product Manager</span>
+                </div>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="job-role" value="ux_designer">
+                <div class="card-content">
+                  <i class="fa-solid fa-palette card-icon"></i>
+                  <span>UX Designer</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Difficulty & Focus Area -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div class="form-group">
+              <label for="select-difficulty">Experience Level</label>
+              <select id="select-difficulty" class="input-premium">
+                <option value="junior">Junior (Entry-level)</option>
+                <option value="mid" selected>Mid-level (Intermediate)</option>
+                <option value="senior">Senior (Architect/Lead)</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="select-focus">Interview Focus</label>
+              <select id="select-focus" class="input-premium">
+                <option value="technical" selected>Technical (Domain Knowledge)</option>
+                <option value="behavioral">Behavioral (STAR Method)</option>
+                <option value="system_design">System Design & Architecture</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Session Customizer -->
+          <div class="form-group">
+            <label>Interview Settings</label>
+            <div class="settings-list">
+              <div class="setting-item">
+                <div class="setting-details">
+                  <h4>Text-To-Speech (TTS)</h4>
+                  <p>AI speaks the interview questions aloud</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggle-voice-questions" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="setting-item">
+                <div class="setting-details">
+                  <h4>Vocal Input (Speech-To-Text)</h4>
+                  <p>Speak your answers using your microphone</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggle-voice-answers" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="setting-item">
+                <div class="setting-details">
+                  <h4>Webcam Integration</h4>
+                  <p>Enable video feed to simulate face-to-face interaction</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggle-webcam" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 1rem; align-items: center; margin-top: 2rem;">
+            <button class="btn-primary" id="btn-start-interview" style="flex-grow: 1; justify-content: center; padding: 1rem;">
+              <i class="fa-solid fa-play"></i> Start Interview Session
+            </button>
+          </div>
+        </div>
+
+        <!-- History/Telemetry Panel -->
+        <div class="glass-card sidebar-history">
+          <h3><i class="fa-solid fa-clock-rotate-left text-primary" style="color: var(--primary);"></i> Practice History</h3>
+          <div class="history-list" id="history-container">
+            <!-- Rendered dynamically in app.js -->
+            <div class="empty-history">
+              <i class="fa-solid fa-folder-open" style="font-size: 2.5rem; opacity: 0.3; margin-bottom: 0.75rem; display: block;"></i>
+              No interview sessions recorded yet. Start your first session to track progress!
+            </div>
+          </div>
+
+          <div class="tip-box">
+            <h4><i class="fa-solid fa-lightbulb"></i> Pro-Tip</h4>
+            <p>Paste your Gemini API Key in <strong>Settings</strong> to transition from simulated mode to dynamic, personalized AI questions and deep analysis!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ACTIVE INTERVIEW ARENA -->
+    <section id="section-interview" class="app-section">
+      <div class="interview-layout">
+        <!-- Left Column: Video and Speech Waveforms -->
+        <div class="feeds-panel">
+          <!-- Webcam Video Card -->
+          <div class="webcam-container" id="webcam-box">
+            <div class="webcam-active-indicator" id="webcam-indicator" style="display: none;">
+              <span class="dot-pulse red"></span> LIVE FEED
+            </div>
+            <div class="webcam-placeholder" id="webcam-placeholder">
+              <i class="fa-solid fa-video camera-icon"></i>
+              <p>Camera feed disabled</p>
+            </div>
+            <video id="video-feed" autoplay playsinline muted style="display: none;"></video>
+          </div>
+
+          <!-- Interactive Avatar Coach -->
+          <div class="avatar-panel">
+            <div class="avatar-ring">
+              <span id="avatar-emoji">👨‍💼</span>
+            </div>
+            <div class="avatar-status">
+              <h3 id="avatar-name">Interviewer Coach</h3>
+              <p id="avatar-state">Standby</p>
+            </div>
+            <div class="waveform" id="waveform-visualizer">
+              <div class="waveform-bar"></div>
+              <div class="waveform-bar"></div>
+              <div class="waveform-bar"></div>
+              <div class="waveform-bar"></div>
+              <div class="waveform-bar"></div>
+              <div class="waveform-bar"></div>
+              <div class="waveform-bar"></div>
+              <div class="waveform-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Arena Board -->
+        <div class="glass-card arena-card">
+          <div class="arena-header">
+            <div class="interview-meta">
+              <h2 id="interview-role-display">Software Engineer Interview</h2>
+              <p id="interview-focus-display">Focus: Technical Accuracy &bull; Question <span id="current-question-num">1</span>/3</p>
+            </div>
+            <div class="timer-pill" id="interview-timer">
+              <i class="fa-solid fa-hourglass-half"></i> <span id="timer-text">00:00</span>
+            </div>
+          </div>
+
+          <!-- Question Prompt -->
+          <div class="question-box">
+            <div class="question-label">Question Prompt</div>
+            <div class="question-text" id="display-question">
+              Click the start button to begin the interview.
+            </div>
+          </div>
+
+          <!-- Response Capture Console -->
+          <div class="response-box">
+            <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem;">Your Response</label>
+            <textarea class="response-textarea" id="response-text-input" placeholder="Click 'Record Answer' to speak, or type your response here..."></textarea>
+            
+            <div class="speech-status-bar">
+              <div class="speech-status-indicator" id="speech-status">
+                <span class="dot-pulse" style="display: none;"></span> <span id="speech-status-text">Keyboard input ready</span>
+              </div>
+              <div id="speech-rate-tracker">Words count: <span id="word-count-num">0</span></div>
+            </div>
+          </div>
+
+          <!-- Action Board -->
+          <div class="arena-controls">
+            <!-- Voice Activator -->
+            <button class="voice-input-trigger" id="btn-voice-toggle" title="Record Answer">
+              <i class="fa-solid fa-microphone"></i>
+            </button>
+
+            <!-- Navigation Controls -->
+            <div class="action-buttons">
+              <button class="btn-secondary" id="btn-end-interview" style="color: var(--danger); border-color: rgba(239, 68, 68, 0.2);">
+                <i class="fa-solid fa-circle-stop"></i> End Interview
+              </button>
+              <button class="btn-primary" id="btn-next-question">
+                Next Question <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEEDBACK & ANALYTICS REPORT DASHBOARD -->
+    <section id="section-feedback" class="app-section">
+      <div class="feedback-grid">
+        <!-- Overview Header -->
+        <div class="glass-card" style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 2.25rem; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <h2 style="font-family: var(--font-heading); font-size: 1.75rem;"><i class="fa-solid fa-square-poll-vertical text-primary" style="color: var(--primary);"></i> Interview Analysis Report</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Session: <span id="report-session-details">Software Engineer (Technical)</span> &bull; <span id="report-date">July 10, 2026</span></p>
+          </div>
+          <button class="btn-primary" id="btn-feedback-home">
+            <i class="fa-solid fa-rotate-left"></i> Practice Again
+          </button>
+        </div>
+
+        <!-- Metric Scores Rings -->
+        <div class="analytics-summary">
+          <!-- Overall Rating -->
+          <div class="glass-card metric-card">
+            <div class="metric-chart">
+              <svg width="120" height="120">
+                <circle class="bg-circle" cx="60" cy="60" r="54"></circle>
+                <circle class="value-circle" id="circle-score-overall" cx="60" cy="60" r="54" style="stroke: var(--primary);"></circle>
+              </svg>
+              <div class="metric-value" id="val-score-overall">0%</div>
+            </div>
+            <h3>Overall Score</h3>
+            <p>Aggregated evaluation</p>
+          </div>
+
+          <!-- Technical Accuracy -->
+          <div class="glass-card metric-card">
+            <div class="metric-chart">
+              <svg width="120" height="120">
+                <circle class="bg-circle" cx="60" cy="60" r="54"></circle>
+                <circle class="value-circle" id="circle-score-accuracy" cx="60" cy="60" r="54" style="stroke: var(--accent);"></circle>
+              </svg>
+              <div class="metric-value" id="val-score-accuracy">0%</div>
+            </div>
+            <h3>Accuracy & Depth</h3>
+            <p>Domain & keyword verification</p>
+          </div>
+
+          <!-- Communication Clarity -->
+          <div class="glass-card metric-card">
+            <div class="metric-chart">
+              <svg width="120" height="120">
+                <circle class="bg-circle" cx="60" cy="60" r="54"></circle>
+                <circle class="value-circle" id="circle-score-clarity" cx="60" cy="60" r="54" style="stroke: var(--success);"></circle>
+              </svg>
+              <div class="metric-value" id="val-score-clarity">0%</div>
+            </div>
+            <h3>Clarity & Flow</h3>
+            <p>Sentence structure & pace</p>
+          </div>
+
+          <!-- Confidence / Speech pacing -->
+          <div class="glass-card metric-card">
+            <div class="metric-chart">
+              <svg width="120" height="120">
+                <circle class="bg-circle" cx="60" cy="60" r="54"></circle>
+                <circle class="value-circle" id="circle-score-confidence" cx="60" cy="60" r="54" style="stroke: var(--warning);"></circle>
+              </svg>
+              <div class="metric-value" id="val-score-confidence">0%</div>
+            </div>
+            <h3>Confidence Indicator</h3>
+            <p>Filler words & cadence checks</p>
+          </div>
+        </div>
+
+        <!-- High-level feedback analysis lists -->
+        <div class="insights-row">
+          <div class="glass-card insights-box strengths">
+            <h3><i class="fa-solid fa-circle-check"></i> Core Strengths</h3>
+            <ul class="insights-list" id="feedback-strengths-list">
+              <li>Demonstrated clear knowledge of coding patterns.</li>
+            </ul>
+          </div>
+          
+          <div class="glass-card insights-box improvements">
+            <h3><i class="fa-solid fa-circle-exclamation"></i> Growth Recommendations</h3>
+            <ul class="insights-list" id="feedback-improvements-list">
+              <li>Incorporate more specific details on scoping protocols.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Question breakdown accordion -->
+        <div class="glass-card">
+          <div class="review-header-section">
+            <h3>Question-by-Question Analysis</h3>
+          </div>
+          
+          <div class="accordion-list" id="feedback-qa-accordion">
+            <!-- Accordion cards are populated dynamically in app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <p class="footer-text">AuraPrep Mock Interview System &bull; Run fully client-side and secure</p>
+  </div>
+
+  <!-- SETTINGS MODAL OVERLAY -->
+  <div class="modal-overlay" id="modal-settings">
+    <div class="glass-card modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-gear"></i> System Settings</h3>
+        <button class="modal-close" id="btn-close-settings">&times;</button>
+      </div>
+      <div class="modal-body">
+        
+        <!-- API Setup -->
+        <div class="form-group" style="border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding-bottom: 1.5rem; margin-bottom: 1.5rem;">
+          <label for="input-api-key">Gemini AI Studio API Key</label>
+          <input type="password" id="input-api-key" class="input-premium" placeholder="Paste your API key here (AIzaSy...)">
+          <div id="api-status-container"></div>
+          <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">
+            Your API Key is saved locally in your browser's storage and never sent elsewhere. 
+            Get a free Gemini API Key from <a href="https://aistudio.google.com/" target="_blank" style="color: var(--accent); text-decoration: underline;">Google AI Studio</a>.
+          </p>
+          <button class="btn-secondary" id="btn-test-key" style="margin-top: 0.75rem; width: 100%; justify-content: center; font-size: 0.85rem; padding: 0.5rem 1rem;">
+            Validate Connection
+          </button>
+        </div>
+
+        <!-- Speech Voices Selector -->
+        <div class="form-group">
+          <label for="select-tts-voice">Interviewer Voice Selection</label>
+          <select id="select-tts-voice" class="input-premium">
+            <option value="">Default Web Speech Voice</option>
+          </select>
+          <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">
+            Select a custom voice loaded from your operating system for the Speech Synthesis module.
+          </p>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="btn-cancel-settings">Cancel</button>
+        <button class="btn-primary" id="btn-save-settings">Save & Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOADING / ANALYZING INTERVIEW INTERSTITAL OVERLAY -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="spinner"></div>
+    <div class="loading-text" id="loading-title">Analyzing Responses...</div>
+    <div class="loading-subtext" id="loading-description">AuraPrep AI is evaluating your technical concepts and vocal metrics to compile your performance report card.</div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="questions.js"></script>
+  <script src="gemini.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

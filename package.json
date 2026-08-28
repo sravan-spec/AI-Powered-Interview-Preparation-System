@@ -1,0 +1,18 @@
+{
+  "name": "ai-powered-interview-prep",
+  "version": "1.0.0",
+  "description": "A premium mock interview system simulating dynamic questions, webcam feedback, voice recognition, synthesis, and response telemetry.",
+  "scripts": {
+    "start": "npx -y http-server ./"
+  },
+  "keywords": [
+    "ai",
+    "interview",
+    "preparation",
+    "mock-interview",
+    "speech-to-text",
+    "gemini"
+  ],
+  "author": "Antigravity",
+  "license": "MIT"
+}
